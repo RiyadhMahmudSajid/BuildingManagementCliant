@@ -8,9 +8,9 @@ import SocialLogin from './SocialLogin';
 
 const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
-  const {signIn} = useAuth()
+  const {signinUser} = useAuth()
     const onSubmit = data => {
-        signIn(data.email,data.password)
+       signinUser(data.email,data.password)
         .then(result =>{
             console.log(result.user)
             
