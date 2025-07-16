@@ -1,0 +1,128 @@
+[
+  {
+    "image": "https://i.ibb.co/XTzwN3R/1.jpg",
+    "floor": 1,
+    "block": "A",
+    "apartmentNo": "A-101",
+    "rent": 15000
+  },
+  {
+    "image": "https://i.ibb.co/WNkKkSM/2.jpg",
+    "floor": 1,
+    "block": "B",
+    "apartmentNo": "B-102",
+    "rent": 16000
+  },
+  {
+    "image": "https://i.ibb.co/B5NzSSFs/3.jpg",
+    "floor": 2,
+    "block": "A",
+    "apartmentNo": "A-201",
+    "rent": 16500
+  },
+  {
+    "image": "https://i.ibb.co/rGR9P0sz/4.jpg",
+    "floor": 2,
+    "block": "B",
+    "apartmentNo": "B-202",
+    "rent": 17000
+  },
+  {
+    "image": "https://i.ibb.co/XTzwN3R/1.jpg",
+    "floor": 3,
+    "block": "A",
+    "apartmentNo": "A-301",
+    "rent": 17500
+  },
+  {
+    "image": "https://i.ibb.co/WNkKkSM/2.jpg",
+    "floor": 3,
+    "block": "B",
+    "apartmentNo": "B-302",
+    "rent": 18000
+  },
+  {
+    "image": "https://i.ibb.co/chcLLjFj/7.jpg",
+    "floor": 4,
+    "block": "A",
+    "apartmentNo": "A-401",
+    "rent": 18500
+  },
+  {
+    "image": "https://i.ibb.co/0jb36pSX/8.jpg",
+    "floor": 4,
+    "block": "B",
+    "apartmentNo": "B-402",
+    "rent": 19000
+  },
+  {
+    "image": "https://i.ibb.co/XTzwN3R/1.jpg",
+    "floor": 5,
+    "block": "A",
+    "apartmentNo": "A-501",
+    "rent": 19500
+  },
+  {
+    "image": "https://i.ibb.co/JDtP0Ym/10.jpg",
+    "floor": 5,
+    "block": "B",
+    "apartmentNo": "B-502",
+    "rent": 20000
+  },
+  {
+    "image": "https://i.ibb.co/7dKm5wSs/11.jpg",
+    "floor": 6,
+    "block": "A",
+    "apartmentNo": "A-601",
+    "rent": 20500
+  },
+  {
+    "image": "https://i.ibb.co/Sw61cLkS/12.jpg",
+    "floor": 6,
+    "block": "B",
+    "apartmentNo": "B-602",
+    "rent": 21000
+  },
+  {
+    "image": "https://i.ibb.co/v6MBNrGq/13.jpg",
+    "floor": 7,
+    "block": "A",
+    "apartmentNo": "A-701",
+    "rent": 21500
+  },
+  {
+    "image": "https://i.ibb.co/RpCBRsk3/14.jpg",
+    "floor": 7,
+    "block": "B",
+    "apartmentNo": "B-702",
+    "rent": 22000
+  },
+  {
+    "image": "https://i.ibb.co/KJKXJPY/15.jpg",
+    "floor": 8,
+    "block": "A",
+    "apartmentNo": "A-801",
+    "rent": 22500
+  },
+  {
+    "image": "https://i.ibb.co/wFKHB1hw/16.jpg",
+    "floor": 8,
+    "block": "B",
+    "apartmentNo": "B-802",
+    "rent": 23000
+  },
+  {
+    "image": "https://i.ibb.co/XTzwN3R/1.jpg",
+    "floor": 9,
+    "block": "A",
+    "apartmentNo": "A-901",
+    "rent": 23500
+  },
+  {
+    "image": "https://i.ibb.co/yFFb76Ym/18.jpg",
+    "floor": 9,
+    "block": "B",
+    "apartmentNo": "B-902",
+    "rent": 24000
+  }
+]

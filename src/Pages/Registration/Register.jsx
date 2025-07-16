@@ -52,8 +52,10 @@ const Register = () => {
           {/* Photo URL */}
           <div>
             <input
+
               type="text"
               {...register('photo')}
+              
               placeholder="Photo URL (optional)"
               className="input input-bordered w-full"
             />
