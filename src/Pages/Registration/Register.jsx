@@ -2,20 +2,44 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../Hooks/useAuth';
 
+import SocialLogin from './SocialLogin';
+
 const Register = () => {
-     const { register, handleSubmit, formState: { errors } } = useForm()
-     const { createUser} = useAuth();
-     const onSubmit = data =>{
-        console.log(data)
-        createUser(data.email,data.password)
-        .then(result =>{
-            console.log(result.user)
-        }).catch(error =>{
-             console.log(error)
+  const { register, handleSubmit, formState: { errors } } = useForm()
+  const { createUser , updateUserProfile  } = useAuth();
+  
+  const onSubmit = data => {
+    console.log(data)
+    createUser(data.email, data.password)
+      .then(result => {
+        console.log(result.user)
+        const userProfile = {
+          displayName:data.name,
+         photoURL:data.photo
+        }
+        updateUserProfile(userProfile)
+        .then(()=>{
+
         })
-     }
-     return (
-        <div className="min-h-screen flex justify-center items-center bg-gray-100 px-4">
+        .catch(()=>{
+
+        })
+      }).catch(error => {
+        console.log(error)
+      })
+  }
+
+  // const handleImageUpload = async (e) => {
+  //   const image = e.target.files[0];
+  //   console.log(image)
+  //   const formData = new FormData()
+  //   formData.append('image', image)
+  //   const imageUploadUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`
+  //   const res = await axios.post(imageUploadUrl, formData)
+  //   setProfilePic(res.data.data.url)
+  // }
+  return (
+    <div className="min-h-screen flex justify-center items-center bg-gray-100 px-4">
       <div className="bg-white shadow-md rounded-lg p-8 w-full max-w-md">
         <h2 className="text-2xl font-bold text-orange-600 text-center mb-6">
           Create an Account
@@ -54,8 +78,9 @@ const Register = () => {
             <input
 
               type="text"
+          
               {...register('photo')}
-              
+
               placeholder="Photo URL (optional)"
               className="input input-bordered w-full"
             />
@@ -83,7 +108,7 @@ const Register = () => {
             )}
           </div>
 
-         
+
 
           {/* Submit */}
           <button
@@ -96,7 +121,7 @@ const Register = () => {
         <SocialLogin></SocialLogin>
       </div>
     </div>
-    );
+  );
 };
 
 export default Register;

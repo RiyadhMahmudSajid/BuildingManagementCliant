@@ -1,42 +1,46 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
 import { auth } from '../firbase/firebaseinit';
 
 const googleProvider = new GoogleAuthProvider()
 const AuthProvider = ({ children }) => {
-     
-    const [user,setUser] = useState(null)
-   
-    const [loading,setLoading] = useState(true)
 
-    const createUser = (email,password)=>{
+    const [user, setUser] = useState(null)
+
+    const [loading, setLoading] = useState(true)
+
+    const createUser = (email, password) => {
         setLoading(true)
-        return createUserWithEmailAndPassword(auth,email,password)
+        return createUserWithEmailAndPassword(auth, email, password)
     }
 
-    const signinUser = (email,password)=>{
+    const signinUser = (email, password) => {
         setLoading(true)
-        return signInWithEmailAndPassword(auth,email,password)
+        return signInWithEmailAndPassword(auth, email, password)
     }
-    const signInWithGoogle = () =>{
+    const signInWithGoogle = () => {
         setLoading(true)
-        return signInWithPopup(auth,googleProvider)
+        return signInWithPopup(auth, googleProvider)
     }
-    const logout = () =>{
+    const logout = () => {
         setLoading(true)
         return signOut(auth)
     }
-    useEffect(()=>{
-        const unSubscribe = onAuthStateChanged(auth,currentUser =>{
+    const updateUserProfile = profileInfo => {
+        return updateProfile(auth.currentUser, profileInfo)
+    }
+
+    useEffect(() => {
+        const unSubscribe = onAuthStateChanged(auth, currentUser => {
             setUser(currentUser)
-            console.log('user is',currentUser)
+            console.log('user is', currentUser)
             setLoading(false)
         })
-        return () =>{
+        return () => {
             unSubscribe()
         }
-    },[])
+    }, [])
     const authInfo = {
         user,
         setUser,
@@ -44,7 +48,8 @@ const AuthProvider = ({ children }) => {
         signinUser,
         loading,
         logout,
-        signInWithGoogle 
+        signInWithGoogle,
+        updateUserProfile
     }
 
     return (
