@@ -16,6 +16,7 @@ const Navbar = () => {
   const navItems = <>
     <li><NavLink to="/" className="font-semibold">Home</NavLink></li>
     <li><NavLink to="/apartmentList" className="font-semibold">Apartment</NavLink></li>
+    <li><NavLink to="/dashbord" className="font-semibold">Apartment</NavLink></li>
   </>
   return (
     <div className="navbar bg-base-100 shadow-md sticky top-0 z-50">
