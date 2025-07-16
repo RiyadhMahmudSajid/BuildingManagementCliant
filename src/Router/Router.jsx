@@ -13,53 +13,63 @@ import PaymentHistory from "../Pages/Member/PaymentHistory";
 import ManageUsers from "../Pages/Admin/ManageUsers";
 import PostAnnouncement from "../Pages/Admin/PostAnnouncement";
 import ManageAgreements from "../Pages/Admin/ManageAgreements";
+import AdminProfile from "../Pages/Admin/AdminProfile";
+import ManageMembers from "../Pages/Admin/ManageMembers";
 
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
-    children:[
-        {
-            index:true,
-            Component:Home
-        },
-        {
-          path:'/apartmentList',
-          Component:ApartmentList
-        }
+    children: [
+      {
+        index: true,
+        Component: Home
+      },
+      {
+        path: '/apartmentList',
+        Component: ApartmentList
+      }
     ]
   },
   {
-    path:'/',
+    path: '/',
     Component: AuthLAyout,
-    children:[
+    children: [
       {
-        path:'login',
+        path: 'login',
         Component: Login
       },
       {
-        path:'register',
+        path: 'register',
         Component: Register
       }
     ]
   },
   {
-    path:'//dashboard',
-    element:<DashbordLayout></DashbordLayout>,
+    path: '//dashboard',
+    element: <DashbordLayout></DashbordLayout>,
     children: [
-    // Shared
-    { path: "my-profile", element: <Myprofile /> },
-    { path: "announcements", element: <Announcements /> },
+      // Shared
+      { path: "my-profile", element: <Myprofile /> },
+      { path: "announcements", element: <Announcements /> },
 
-    // Member only
-    { path: "make-payment", element: <MakePayment /> },
-    { path: "payment-history", element: <PaymentHistory /> },
+      // Member only
+      { path: "make-payment", element: <MakePayment /> },
+      { path: "payment-history", element: <PaymentHistory /> },
 
-    // Admin only
-    { path: "manage-users", element: <ManageUsers /> },
-    { path: "post-announcement", element: <PostAnnouncement /> },
-    { path: "manage-agreements", element: <ManageAgreements /> }
-  ]
+      // Admin only
+      { path: "manage-users", element: <ManageUsers /> },
+      { path: "post-announcement", element: <PostAnnouncement /> },
+      { path: "manage-agreements", element: <ManageAgreements /> },
+      {
+        path: "admin-profile",
+        element: <AdminProfile />
+      },
+      {
+        path: "manage-members",
+        element: <ManageMembers />
+      }
+    ]
   }
 ]);

@@ -99,6 +99,19 @@ const DashboardLayout = () => {
             <>
               <li>
                 <NavLink
+                  to="/dashboard/admin-profile"
+                  className={({ isActive }) =>
+                    isActive ? 'font-bold text-blue-600' : ''
+                  }
+                >
+                  Admine Profile
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/dashboard/manage-members">Manage Members</NavLink>
+              </li>
+              <li>
+                <NavLink
                   to="/dashboard/manage-users"
                   className={({ isActive }) =>
                     isActive ? 'font-bold text-blue-600' : ''
