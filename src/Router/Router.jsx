@@ -6,6 +6,13 @@ import Register from "../Pages/Registration/Register";
 import Login from "../Pages/Registration/Login";
 import ApartmentList from "../Pages/ApartmentList";
 import DashbordLayout from "../layout/DashbordLayout";
+import Myprofile from "../Pages/Foruser/Myprofile";
+import Announcements from "../Pages/Foruser/Announcements";
+import MakePayment from "../Pages/Member/MakePayment";
+import PaymentHistory from "../Pages/Member/PaymentHistory";
+import ManageUsers from "../Pages/Admin/ManageUsers";
+import PostAnnouncement from "../Pages/Admin/PostAnnouncement";
+import ManageAgreements from "../Pages/Admin/ManageAgreements";
 
 
 export const router = createBrowserRouter([
@@ -39,6 +46,20 @@ export const router = createBrowserRouter([
   },
   {
     path:'/dashbord',
-    element:<DashbordLayout></DashbordLayout>
+    element:<DashbordLayout></DashbordLayout>,
+    children: [
+    // Shared
+    { path: "my-profile", element: <Myprofile /> },
+    { path: "announcements", element: <Announcements /> },
+
+    // Member only
+    { path: "make-payment", element: <MakePayment /> },
+    { path: "payment-history", element: <PaymentHistory /> },
+
+    // Admin only
+    { path: "manage-users", element: <ManageUsers /> },
+    { path: "post-announcement", element: <PostAnnouncement /> },
+    { path: "manage-agreements", element: <ManageAgreements /> }
+  ]
   }
 ]);

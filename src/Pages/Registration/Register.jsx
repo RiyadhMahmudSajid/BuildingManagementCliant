@@ -3,27 +3,37 @@ import { useForm } from 'react-hook-form';
 import useAuth from '../../Hooks/useAuth';
 
 import SocialLogin from './SocialLogin';
+import useAxios from '../../Hooks/useAxios';
 
 const Register = () => {
   const { register, handleSubmit, formState: { errors } } = useForm()
-  const { createUser , updateUserProfile  } = useAuth();
-  
+  const { createUser, updateUserProfile } = useAuth();
+const axiosInstance = useAxios()
   const onSubmit = data => {
     console.log(data)
     createUser(data.email, data.password)
       .then(result => {
         console.log(result.user)
         const userProfile = {
-          displayName:data.name,
-         photoURL:data.photo
+          displayName: data.name,
+          photoURL: data.photo
         }
         updateUserProfile(userProfile)
-        .then(()=>{
+          .then( async() => {
+            const userInfo = {
+              name: data.name,
+              email: data.email,
+              photo: data.photo,
+              role: "user", // default role
+              created_at: new Date().toISOString(),
+              last_login: new Date().toISOString()
+            };
+            const res = await axiosInstance.post('/users', userInfo);
+            console.log('User saved to DB:', res.data);
+          })
+          .catch(() => {
 
-        })
-        .catch(()=>{
-
-        })
+          })
       }).catch(error => {
         console.log(error)
       })
@@ -78,7 +88,7 @@ const Register = () => {
             <input
 
               type="text"
-          
+
               {...register('photo')}
 
               placeholder="Photo URL (optional)"
