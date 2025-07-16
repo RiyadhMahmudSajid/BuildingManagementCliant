@@ -45,7 +45,7 @@ export const router = createBrowserRouter([
     ]
   },
   {
-    path:'/dashbord',
+    path:'//dashboard',
     element:<DashbordLayout></DashbordLayout>,
     children: [
     // Shared
