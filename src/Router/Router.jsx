@@ -15,6 +15,7 @@ import PostAnnouncement from "../Pages/Admin/PostAnnouncement";
 import ManageAgreements from "../Pages/Admin/ManageAgreements";
 import AdminProfile from "../Pages/Admin/AdminProfile";
 import ManageMembers from "../Pages/Admin/ManageMembers";
+import AgreementRequests from "../Pages/Admin/AgreementRequests";
 
 
 export const router = createBrowserRouter([
@@ -69,6 +70,10 @@ export const router = createBrowserRouter([
       {
         path: "manage-members",
         element: <ManageMembers />
+      },
+      {
+        path:"agreement-requests",
+        element:<AgreementRequests></AgreementRequests>
       }
     ]
   }
