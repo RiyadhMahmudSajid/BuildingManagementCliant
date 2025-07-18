@@ -5,7 +5,7 @@ import banner2 from '../assets/banner2.png'
 import { Carousel } from "react-responsive-carousel";
 const Banner = () => {
     return (
-        <div className="max-w-6xl mx-auto mt-4 px-2">
+        <div className="max-w-7xl mx-auto mt-4 px-2">
             <Carousel
                 autoPlay
                 infiniteLoop

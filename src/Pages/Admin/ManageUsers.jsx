@@ -1,13 +1,15 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-
 import Swal from 'sweetalert2';
-import useAxiosSecure from '../../Hooks/useAxiosSecure';
+import useAxiosSecure from '../../Hooks/useAxiosSecure'; // Adjust path if necessary
+
+// React Icons
+import { FaUsersCog, FaUserPlus, FaUser, FaCheckCircle } from 'react-icons/fa';
 
 const ManageUsers = () => {
     const axiosSecure = useAxiosSecure();
 
-    const { data: users = [], refetch, isLoading } = useQuery({
+    const { data: users = [], refetch, isLoading, isError, error } = useQuery({
         queryKey: ['allUsers'],
         queryFn: async () => {
             const res = await axiosSecure.get('/users');
@@ -15,13 +17,18 @@ const ManageUsers = () => {
         }
     });
 
-    const handleMakeMember = async (userId) => {
+    const handleMakeMember = async (userId, userName) => {
         const confirm = await Swal.fire({
-            title: 'Are you sure?',
-            text: "You want to make this user a member?",
+            title: 'Make Member?',
+            text: `Do you want to make ${userName} a member?`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Make Member'
+            confirmButtonText: 'Yes, Make Member!',
+            customClass: {
+                confirmButton: 'bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded',
+                cancelButton: 'bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded ml-2'
+            },
+            buttonsStyling: false // Disable default styling to use customClass
         });
 
         if (confirm.isConfirmed) {
@@ -31,56 +38,100 @@ const ManageUsers = () => {
                 });
 
                 if (res.data.modifiedCount > 0) {
-                    Swal.fire('Success', 'User is now a member!', 'success');
+                    Swal.fire('Success!', `${userName} is now a member!`, 'success');
                     refetch(); // Refresh user list
+                } else {
+                    Swal.fire('Info', 'User role was already set to member or no change occurred.', 'info');
                 }
-            } catch (error) {
-                console.error(error);
-                Swal.fire('Error', 'Failed to update user role.', 'error');
+            } catch (err) {
+                console.error('Error making member:', err);
+                Swal.fire('Error', err.response?.data?.message || 'Failed to update user role. Please try again.', 'error');
             }
         }
     };
 
-    if (isLoading) return <p className="text-center mt-10">Loading users...</p>;
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-white">
+                <p className="text-center text-xl font-semibold text-gray-700">Loading user list...</p>
+            </div>
+        );
+    }
+
+    if (isError) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-red-50">
+                <p className="text-center text-xl font-semibold text-red-700">Error: {error.message || "Could not load user data."}</p>
+            </div>
+        );
+    }
 
     return (
-        <div className="p-6">
-            <h2 className="text-2xl font-bold mb-4">Manage Users</h2>
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white p-6 sm:p-10 lg:p-12">
+            <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+                {/* Header Section */}
+                <div className="bg-gradient-to-r from-orange-500 to-red-600 text-white p-8 md:p-10 flex items-center gap-4">
+                    <FaUsersCog className="text-5xl md:text-6xl" />
+                    <div>
+                        <h2 className="text-3xl md:text-4xl font-extrabold mb-1">Manage All Users</h2>
+                        <p className="text-lg opacity-90">View and assign roles to all users in the system.</p>
+                    </div>
+                </div>
 
-            <div className="overflow-x-auto">
-                <table className="table table-zebra w-full">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Current Role</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {users.map((u, idx) => (
-                            <tr key={u._id}>
-                                <td>{idx + 1}</td>
-                                <td>{u.name || u.displayName || 'Unknown'}</td>
-                                <td>{u.email}</td>
-                                <td>{u.role}</td>
-                                <td>
-                                    {u.role === 'user' ? (
-                                        <button
-                                            onClick={() => handleMakeMember(u._id)}
-                                            className="btn btn-sm bg-green-600 text-white hover:bg-green-700"
-                                        >
-                                            Make Member
-                                        </button>
-                                    ) : (
-                                        <button className="btn btn-sm btn-disabled">Already {u.role}</button>
-                                    )}
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                {/* Content Section */}
+                <div className="p-8 md:p-10">
+                    {users.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center py-20 text-gray-600">
+                            <FaUser className="text-6xl mb-4 text-orange-500" />
+                            <p className="text-xl font-semibold">No users found.</p>
+                            <p className="text-md mt-2">The user database appears to be empty.</p>
+                        </div>
+                    ) : (
+                        <div className="overflow-x-auto shadow-lg rounded-lg border border-gray-200">
+                            <table className="table w-full text-left">
+                                {/* Table Header */}
+                                <thead className="bg-gray-100 text-gray-700 uppercase text-sm font-semibold">
+                                    <tr>
+                                        <th className="py-3 px-6">#</th>
+                                        <th className="py-3 px-6">Name</th>
+                                        <th className="py-3 px-6">Email</th>
+                                        <th className="py-3 px-6">Current Role</th>
+                                        <th className="py-3 px-6 text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                {/* Table Body */}
+                                <tbody>
+                                    {users.map((u, idx) => (
+                                        <tr key={u._id} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50 transition-colors">
+                                            <td className="py-4 px-6 font-medium text-gray-900">{idx + 1}</td>
+                                            <td className="py-4 px-6">{u.name || u.displayName || 'Unknown'}</td>
+                                            <td className="py-4 px-6">{u.email}</td>
+                                            <td className="py-4 px-6">
+                                                <span className={`badge ${u.role === 'admin' ? 'badge-primary' : u.role === 'member' ? 'badge-info' : 'badge-neutral'} text-white font-semibold capitalize`}>
+                                                    {u.role}
+                                                </span>
+                                            </td>
+                                            <td className="py-4 px-6 text-center">
+                                                {u.role === 'user' ? (
+                                                    <button
+                                                        onClick={() => handleMakeMember(u._id, u.name || u.displayName)}
+                                                        className="btn btn-sm py-5 bg-green-500 text-white hover:bg-green-600 transition-colors duration-200 shadow-md transform hover:scale-105 flex items-center gap-1 mx-auto"
+                                                    >
+                                                        <FaUserPlus /> Make Member
+                                                    </button>
+                                                ) : (
+                                                    <button className="btn btn-sm btn-disabled py-5 bg-gray-300 text-gray-600 cursor-not-allowed flex items-center gap-1 mx-auto">
+                                                        <FaCheckCircle /> Already {u.role}
+                                                    </button>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );

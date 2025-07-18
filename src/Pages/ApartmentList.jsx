@@ -46,6 +46,7 @@ const ApartmentList = () => {
       apartmentNo: apartment.apartmentNo,
       rent: apartment.rent,
       status: 'pending',
+      agreementRequestDate: new Date().toISOString()
     };
 
     try {
@@ -79,6 +80,7 @@ const ApartmentList = () => {
               <h3 className="mt-2 text-xl font-bold">Apartment {apt.apartmentNo}</h3>
               <p>Floor: {apt.floor}</p>
               <p>Block: {apt.block}</p>
+              <p>Room: {apt.room}</p>
               <p className="text-orange-600 font-semibold">Rent: ৳{apt.rent}</p>
               <button
                 onClick={() => handleApplyAgreement(apt)}

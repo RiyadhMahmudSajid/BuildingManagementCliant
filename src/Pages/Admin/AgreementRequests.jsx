@@ -145,7 +145,7 @@ const AgreementRequests = () => {
                                                 <FaMoneyBillWave className="text-lg" /> ৳{req.rent}
                                             </td>
                                             <td className="py-4 px-6 text-sm text-gray-700">
-                                                {new Date(req.requestDate).toLocaleDateString('en-GB', {
+                                                {new Date(req.agreementRequestDate).toLocaleDateString('en-GB', {
                                                     day: '2-digit',
                                                     month: 'short',
                                                     year: 'numeric',
