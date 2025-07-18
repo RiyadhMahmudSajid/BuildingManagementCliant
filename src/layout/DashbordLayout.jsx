@@ -127,6 +127,11 @@ const DashboardLayout = () => {
                                     <FaInbox className="text-lg text-white" /> Agreement Requests
                                 </NavLink>
                             </li>
+                            <li>
+                                <NavLink to="/dashboard/manage-Coupons" className={getNavLinkClass}> {/* Updated path */}
+                                    <FaInbox className="text-lg text-white" /> Manage Coupons
+                                </NavLink>
+                            </li>
                         </>
                     )}
                 </ul>

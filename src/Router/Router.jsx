@@ -16,6 +16,8 @@ import ManageAgreements from "../Pages/Admin/ManageAgreements";
 import AdminProfile from "../Pages/Admin/AdminProfile";
 import ManageMembers from "../Pages/Admin/ManageMembers";
 import AgreementRequests from "../Pages/Admin/AgreementRequests";
+import ManageCoupons from "../Pages/Admin/ManageCoupons";
+import PaymentPage from "../Pages/Member/PaymentPage";
 
 
 export const router = createBrowserRouter([
@@ -74,6 +76,14 @@ export const router = createBrowserRouter([
       {
         path:"agreement-requests",
         element:<AgreementRequests></AgreementRequests>
+      },
+      {
+        path:"manage-Coupons",
+        element:<ManageCoupons></ManageCoupons>
+      },
+      {
+        path:"payment-page",
+        element:<PaymentPage></PaymentPage>
       }
     ]
   }

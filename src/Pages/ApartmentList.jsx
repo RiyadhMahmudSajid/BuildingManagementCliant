@@ -48,6 +48,7 @@ const ApartmentList = () => {
       apartmentNo: apartment.apartmentNo,
       rent: apartment.rent,
       status: 'pending',
+      room:apartment.room,
       role:'user',
       agreementRequestDate: new Date().toISOString()
     };
