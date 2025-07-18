@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../Hooks/useAuth';
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import SocialLogin from './SocialLogin';
 
 
@@ -9,11 +9,14 @@ import SocialLogin from './SocialLogin';
 const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const location = useLocation();
+    const from = location.state?.from || '/';
+    const navigate = useNavigate();
     const {signinUser} = useAuth()
     const onSubmit = data => {
        signinUser(data.email,data.password)
         .then(result =>{
             console.log(result.user)
+            navigate(from)
             
         }).catch(error => console.log(error))
     }
