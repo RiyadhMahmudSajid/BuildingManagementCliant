@@ -4,18 +4,23 @@ import Swal from 'sweetalert2';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 
 // Optional: React Icons for enhanced visuals (install: npm install react-icons)
-import { FaUserCheck, FaUserTimes, FaCalendarAlt, FaDoorOpen, FaMoneyBillWave } from 'react-icons/fa';
+import { FaUserCheck, FaUserTimes, FaCalendarAlt, FaDoorOpen, FaMoneyBillWave, FaCheckCircle } from 'react-icons/fa';
 import { MdOutlinePendingActions } from 'react-icons/md';
 
 const AgreementRequests = () => {
     const axiosSecure = useAxiosSecure();
 
-    const { data: requests = [], refetch, isLoading, isError, error } = useQuery({
+    const { data: requests = {}, refetch, isLoading, isError, error } = useQuery({
         queryKey: ['agreementRequests'],
         queryFn: async () => {
-            const res = await axiosSecure.get('/agreements?status=pending');
-            return res.data;
-        }
+            const agreementsRes = await axiosSecure.get('/agreements?status=pending&role=user');
+            const usersRes = await axiosSecure.get('/users?status=pending&role=user');
+
+            return {
+                agreements: agreementsRes.data,
+                users: usersRes.data,
+            };
+        },
     });
 
     const handleAccept = async (agreement) => {
@@ -35,10 +40,14 @@ const AgreementRequests = () => {
         if (confirm.isConfirmed) {
             try {
                 // Step 1: Update agreement status to 'checked'
-                await axiosSecure.patch(`/agreements/${agreement._id}`, { status: 'checked' });
-
-                // Step 2: Update user role to 'member'
-                await axiosSecure.patch(`/users/update-role/${agreement.userId}`, { role: 'member' });
+                await axiosSecure.patch(`/agreements/${agreement._id}`, {
+                    status: 'checked',
+                    role: 'member' // <-- এটি agreements collection এর role field আপডেট করছে
+                });
+                await axiosSecure.patch(`/users/update-role-by-email`, {
+                    email: agreement.userEmail, // <-- এখানে email পাঠানো হচ্ছে
+                    role: 'member'
+                });
 
                 Swal.fire('Accepted!', 'Agreement accepted and user is now a member.', 'success');
                 refetch();
@@ -130,7 +139,7 @@ const AgreementRequests = () => {
                                 </thead>
                                 {/* Table Body */}
                                 <tbody>
-                                    {requests.map((req, idx) => (
+                                    {requests.agreements.map((req, idx) => (
                                         <tr key={req._id} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50 transition-colors">
                                             <td className="py-4 px-6 font-medium text-gray-900">{idx + 1}</td>
                                             <td className="py-4 px-6">{req.userName}</td>
@@ -145,7 +154,7 @@ const AgreementRequests = () => {
                                                 <FaMoneyBillWave className="text-lg" /> ৳{req.rent}
                                             </td>
                                             <td className="py-4 px-6 text-sm text-gray-700">
-                                                {new Date(req.agreementRequestDate).toLocaleDateString('en-GB', {
+                                                {new Date(req.requestDate).toLocaleDateString('en-GB', {
                                                     day: '2-digit',
                                                     month: 'short',
                                                     year: 'numeric',

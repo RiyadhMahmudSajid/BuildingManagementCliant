@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router';
 const ApartmentList = () => {
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
+  console.log(user)
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
   const [minRent, setMinRent] = useState('');
@@ -35,6 +36,7 @@ const ApartmentList = () => {
 
   const handleApplyAgreement = async (apartment) => {
     if (!user) {
+
       return navigate('/login');
     }
 
@@ -46,6 +48,7 @@ const ApartmentList = () => {
       apartmentNo: apartment.apartmentNo,
       rent: apartment.rent,
       status: 'pending',
+      role:'user',
       agreementRequestDate: new Date().toISOString()
     };
 

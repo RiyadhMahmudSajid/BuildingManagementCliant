@@ -1,14 +1,15 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../Hooks/useAuth';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import SocialLogin from './SocialLogin';
 
 
 
 const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
-  const {signinUser} = useAuth()
+    const location = useLocation();
+    const {signinUser} = useAuth()
     const onSubmit = data => {
        signinUser(data.email,data.password)
         .then(result =>{
