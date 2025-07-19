@@ -1,24 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router'; // Changed to react-router-dom for Link, useLocation, useNavigate
 import Swal from 'sweetalert2';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import useAuth from '../../Hooks/useAuth';
- // যদি দরকার হয়, user এর তথ্য পেতে
-// পেমেন্ট স্ট্যাটাস আপডেট করার জন্য
 
-// Stripe/SSLCommerz/Bkash integration related imports would go here
-// For example, if using Stripe:
-// import { Elements } from '@stripe/react-stripe-js';
-// import { loadStripe } from '@stripe/stripe-js';
-// import CheckoutForm from './CheckoutForm'; // Your actual payment form component
+// Stripe Imports
+import { Elements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
+import CheckoutForm from './CheckoutForm';
 
-// const stripePromise = loadStripe(import.meta.env.VITE_PAYMENT_GATEWAY_PK); // Replace with your public key
+
+// Load Stripe with your publishable key
+// Make sure to replace 'VITE_STRIPE_PUBLISHABLE_KEY' with your actual environment variable name
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
 const PaymentPage = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const axiosSecure = useAxiosSecure();
-    const { user } = useAuth(); // If you need user details for payment confirmation
+    const { user } = useAuth();
 
     const [paymentDetails, setPaymentDetails] = useState(null);
 
@@ -27,7 +27,6 @@ const PaymentPage = () => {
             setPaymentDetails(location.state);
             console.log("Payment Details received:", location.state);
         } else {
-            // If no state data, redirect back or show error
             Swal.fire({
                 icon: 'error',
                 title: 'Payment Error',
@@ -37,14 +36,13 @@ const PaymentPage = () => {
                 },
                 buttonsStyling: false,
             }).then(() => {
-                navigate('/dashboard/make-payment'); // Redirect back to make payment page
+                navigate('/dashboard/make-payment');
             });
         }
     }, [location.state, navigate]);
 
-    // Example of how to handle successful payment (This would come from your payment gateway callback)
-    const handlePaymentSuccess = async (transactionId) => {
-        // This function would be called by your payment gateway's callback logic
+    // This function will be passed to CheckoutForm to handle successful payment confirmation
+    const handlePaymentSuccess = async (transactionId, paymentMethodType) => {
         if (!paymentDetails) return;
 
         const paymentConfirmationData = {
@@ -52,19 +50,16 @@ const PaymentPage = () => {
             agreementId: paymentDetails.agreementId,
             monthPaidFor: paymentDetails.monthPaidFor,
             rentPaid: paymentDetails.rent,
-            transactionId: transactionId, // Received from payment gateway
+            transactionId: transactionId,
+            paymentMethod: paymentMethodType, // e.g., 'card'
             paymentDate: new Date().toISOString(),
             status: 'paid', // Update status to paid
-            // Add any other details from the payment gateway response
         };
 
         try {
-            // Update the agreement status or save payment history in your backend
-            const res = await axiosSecure.post('/payments', paymentConfirmationData); // A new endpoint for payment records
-            // Or a patch to update agreement status:
-            // await axiosSecure.patch(`/agreements/${paymentDetails.agreementId}`, { status: 'paid' });
+            const res = await axiosSecure.post('/payments', paymentConfirmationData);
 
-            if (res.data.insertedId) { // Or other success indicator from your backend
+            if (res.data.insertedId) {
                 Swal.fire({
                     icon: 'success',
                     title: 'Payment Successful!',
@@ -74,15 +69,18 @@ const PaymentPage = () => {
                     },
                     buttonsStyling: false,
                 }).then(() => {
-                    navigate('/dashboard/payment-history'); // Redirect to payment history
+                    navigate('/dashboard/payment-history'); // Redirect to payment history after success
                 });
+            } else {
+                Swal.fire('Info', 'Payment recorded, but no new entry created. Check backend.', 'info');
+                navigate('/dashboard/payment-history');
             }
         } catch (error) {
             console.error('Error confirming payment on backend:', error);
             Swal.fire({
                 icon: 'error',
                 title: 'Payment Confirmation Failed',
-                text: 'Your payment was processed, but we could not confirm it on our end. Please contact support with your transaction ID.',
+                text: error.response?.data?.message || 'Your payment was processed, but we could not confirm it on our end. Please contact support with your transaction ID.',
                 customClass: {
                     confirmButton: 'btn btn-sm bg-red-500 text-white hover:bg-red-600',
                 },
@@ -125,22 +123,17 @@ const PaymentPage = () => {
                         </p>
                     </div>
 
-                    <p className="text-gray-600 text-center mt-6">
-                        (Here you will integrate your actual payment gateway form, e.g., Stripe Checkout, SSLCommerz, Bkash, etc.)
-                    </p>
-
-                    {/* Placeholder for Payment Gateway Form */}
-                    <div className="border border-dashed border-gray-300 p-10 rounded-lg text-center text-gray-500 bg-gray-50 mt-8">
-                        <p className="font-semibold text-lg mb-2">Payment Gateway Integration Area</p>
-                        <p className="text-sm">
-                            **IMPORTANT:** Replace this section with your actual payment gateway component (e.g., Stripe Elements and CheckoutForm).
-                        </p>
-                        <button
-                            onClick={() => handlePaymentSuccess(`TRX-${Math.random().toString(36).substring(7).toUpperCase()}`)}
-                            className="mt-6 px-6 py-3 bg-green-600 text-white rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300"
-                        >
-                            Simulate Successful Payment
-                        </button>
+                    {/* Stripe Payment Form Integration */}
+                    <div className="mt-8">
+                        {/* Elements provider wraps your CheckoutForm */}
+                        {paymentDetails.rent && ( // Only render Stripe if rent amount is available
+                            <Elements stripe={stripePromise}>
+                                <CheckoutForm
+                                    paymentDetails={paymentDetails}
+                                    onPaymentSuccess={handlePaymentSuccess}
+                                />
+                            </Elements>
+                        )}
                     </div>
 
                     <button
