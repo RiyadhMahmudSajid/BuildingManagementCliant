@@ -9,9 +9,6 @@ import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import CheckoutForm from './CheckoutForm';
 
-
-// Load Stripe with your publishable key
-// Make sure to replace 'VITE_STRIPE_PUBLISHABLE_KEY' with your actual environment variable name
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
 const PaymentPage = () => {
@@ -21,45 +18,30 @@ const PaymentPage = () => {
     const { user } = useAuth();
 
     const [paymentDetails, setPaymentDetails] = useState(null);
+    const [isAlreadyPaid, setIsAlreadyPaid] = useState(false); // New state to track if already paid
 
-    useEffect(() => {
-        if (location.state) {
-            setPaymentDetails(location.state);
-            console.log("Payment Details received:", location.state);
-        } else {
-            Swal.fire({
-                icon: 'error',
-                title: 'Payment Error',
-                text: 'No payment details found. Please try again from the payment page.',
-                customClass: {
-                    confirmButton: 'btn btn-sm bg-red-500 text-white hover:bg-red-600',
-                },
-                buttonsStyling: false,
-            }).then(() => {
-                navigate('/dashboard/make-payment');
-            });
-        }
-    }, [location.state, navigate]);
-
-    // This function will be passed to CheckoutForm to handle successful payment confirmation
+    // --- handlePaymentSuccess ফাংশনটিকে এখানে সংজ্ঞায়িত করুন ---
     const handlePaymentSuccess = async (transactionId, paymentMethodType) => {
-        if (!paymentDetails) return;
+        // This function would be called by your payment gateway's callback logic
+        if (!paymentDetails) return; // Ensure paymentDetails is available
 
         const paymentConfirmationData = {
             userEmail: paymentDetails.userEmail,
             agreementId: paymentDetails.agreementId,
             monthPaidFor: paymentDetails.monthPaidFor,
             rentPaid: paymentDetails.rent,
-            transactionId: transactionId,
+            transactionId: transactionId, // Received from payment gateway
             paymentMethod: paymentMethodType, // e.g., 'card'
             paymentDate: new Date().toISOString(),
             status: 'paid', // Update status to paid
+            // Add any other details from the payment gateway response
         };
 
         try {
-            const res = await axiosSecure.post('/payments', paymentConfirmationData);
+            // Update the agreement status or save payment history in your backend
+            const res = await axiosSecure.post('/payments', paymentConfirmationData); // A new endpoint for payment records
 
-            if (res.data.insertedId) {
+            if (res.data.insertedId) { // Or other success indicator from your backend
                 Swal.fire({
                     icon: 'success',
                     title: 'Payment Successful!',
@@ -69,7 +51,7 @@ const PaymentPage = () => {
                     },
                     buttonsStyling: false,
                 }).then(() => {
-                    navigate('/dashboard/payment-history'); // Redirect to payment history after success
+                    navigate('/dashboard/payment-history'); // Redirect to payment history
                 });
             } else {
                 Swal.fire('Info', 'Payment recorded, but no new entry created. Check backend.', 'info');
@@ -88,12 +70,73 @@ const PaymentPage = () => {
             });
         }
     };
+    // --- handlePaymentSuccess ফাংশন সংজ্ঞা শেষ ---
 
-    if (!paymentDetails) {
+
+    useEffect(() => {
+        if (location.state) {
+            const details = location.state;
+            setPaymentDetails(details);
+            console.log("Payment Details received:", details);
+
+            // --- New Check: Verify if this month is already paid ---
+            const checkPaymentStatus = async () => {
+                try {
+                    const res = await axiosSecure.get(`/payments/check-paid?agreementId=${details.agreementId}&monthPaidFor=${details.monthPaidFor}`);
+                    if (res.data.isPaid) {
+                        setIsAlreadyPaid(true);
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Already Paid!',
+                            text: `The rent for ${details.monthPaidFor} for this agreement has already been paid.`,
+                            customClass: {
+                                confirmButton: 'btn btn-sm bg-blue-500 text-white hover:bg-blue-600',
+                            },
+                            buttonsStyling: false,
+                        }).then(() => {
+                            navigate('/dashboard/payment-history'); // Redirect to payment history
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error checking payment status:', error);
+                    // Handle error, maybe still allow payment or show a warning
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error checking payment status',
+                        text: 'Could not verify if this month is already paid. Please proceed with caution or try again later.',
+                        customClass: {
+                            confirmButton: 'btn btn-sm bg-red-500 text-white hover:bg-red-600',
+                        },
+                        buttonsStyling: false,
+                    });
+                }
+            };
+            checkPaymentStatus();
+            // --- End New Check ---
+
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Payment Error',
+                text: 'No payment details found. Please try again from the payment page.',
+                customClass: {
+                    confirmButton: 'btn btn-sm bg-red-500 text-white hover:bg-red-600',
+                },
+                buttonsStyling: false,
+            }).then(() => {
+                navigate('/dashboard/make-payment');
+            });
+        }
+    }, [location.state, navigate, axiosSecure]); // Add axiosSecure to dependency array
+
+    // If paymentDetails are still loading or it's already paid, show loading/info
+    if (!paymentDetails || isAlreadyPaid) {
         return (
             <div className="flex items-center justify-center min-h-screen bg-gray-50">
                 <span className="loading loading-spinner loading-lg text-orange-500"></span>
-                <p className="ml-3 text-lg text-gray-700">Loading payment details...</p>
+                <p className="ml-3 text-lg text-gray-700">
+                    {isAlreadyPaid ? 'Redirecting...' : 'Loading payment details...'}
+                </p>
             </div>
         );
     }
@@ -125,8 +168,7 @@ const PaymentPage = () => {
 
                     {/* Stripe Payment Form Integration */}
                     <div className="mt-8">
-                        {/* Elements provider wraps your CheckoutForm */}
-                        {paymentDetails.rent && ( // Only render Stripe if rent amount is available
+                        {paymentDetails.rent && (
                             <Elements stripe={stripePromise}>
                                 <CheckoutForm
                                     paymentDetails={paymentDetails}
