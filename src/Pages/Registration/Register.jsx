@@ -6,9 +6,7 @@ import SocialLogin from './SocialLogin';
  // For saving user data to DB
 import Swal from 'sweetalert2'; // For notifications
 import useAuth from '../../Hooks/useAuth';
-
 import useAxios from '../../Hooks/useAxios';
-
 const Register = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const { createUser, updateUserProfile } = useAuth();

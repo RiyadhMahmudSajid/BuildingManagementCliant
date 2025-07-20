@@ -5,7 +5,7 @@ import AuthLAyout from "../layout/AuthLAyout";
 import Register from "../Pages/Registration/Register";
 import Login from "../Pages/Registration/Login";
 import ApartmentList from "../Pages/ApartmentList";
-import DashbordLayout from "../layout/DashbordLayout";
+
 import Myprofile from "../Pages/Foruser/Myprofile";
 import Announcements from "../Pages/Foruser/Announcements";
 import MakePayment from "../Pages/Member/MakePayment";
@@ -18,6 +18,11 @@ import ManageMembers from "../Pages/Admin/ManageMembers";
 import AgreementRequests from "../Pages/Admin/AgreementRequests";
 import ManageCoupons from "../Pages/Admin/ManageCoupons";
 import PaymentPage from "../Pages/Member/PaymentPage";
+import PrivateRoute from "../routes/PrivateRoute";
+import DashboardLayout from "../layout/DashbordLayout";
+import { Form } from "react-hook-form";
+import Forbidden from "../Pages/Forbidden/Forbidden";
+
 
 
 export const router = createBrowserRouter([
@@ -33,6 +38,7 @@ export const router = createBrowserRouter([
         path: '/apartmentList',
         Component: ApartmentList
       }
+      
     ]
   },
   {
@@ -51,7 +57,9 @@ export const router = createBrowserRouter([
   },
   {
     path: '//dashboard',
-    element: <DashbordLayout></DashbordLayout>,
+    element: <PrivateRoute>
+      <DashboardLayout></DashboardLayout>
+    </PrivateRoute>,
     children: [
       // Shared
       { path: "my-profile", element: <Myprofile /> },
@@ -62,7 +70,11 @@ export const router = createBrowserRouter([
       { path: "payment-history", element: <PaymentHistory /> },
 
       // Admin only
-      { path: "manage-users", element: <ManageUsers /> },
+      { 
+        path: "manage-users", 
+        
+        element: <ManageUsers />
+       },
       { path: "post-announcement", element: <PostAnnouncement /> },
       { path: "manage-agreements", element: <ManageAgreements /> },
       {
@@ -86,5 +98,9 @@ export const router = createBrowserRouter([
         element:<PaymentPage></PaymentPage>
       }
     ]
+  },
+  {
+    path:'forbidden',
+    Component:Forbidden
   }
 ]);
