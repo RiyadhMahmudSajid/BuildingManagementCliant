@@ -6,12 +6,13 @@ import SocialLogin from './SocialLogin';
  // For saving user data to DB
 import Swal from 'sweetalert2'; // For notifications
 import useAuth from '../../Hooks/useAuth';
-import useAxiosSecure from '../../Hooks/useAxiosSecure';
+
+import useAxios from '../../Hooks/useAxios';
 
 const Register = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const { createUser, updateUserProfile } = useAuth();
-    const axiosInstance = useAxiosSecure(); // Renamed useAxios to axiosInstance to avoid confusion with the method
+    const axiosInstance = useAxios() // Renamed useAxios to axiosInstance to avoid confusion with the method
     const navigate = useNavigate();
 
     const onSubmit = async data => {
