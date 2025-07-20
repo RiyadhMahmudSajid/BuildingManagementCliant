@@ -22,6 +22,8 @@ import PrivateRoute from "../routes/PrivateRoute";
 import DashboardLayout from "../layout/DashbordLayout";
 import { Form } from "react-hook-form";
 import Forbidden from "../Pages/Forbidden/Forbidden";
+import MemberProfile from "../Pages/Member/MemberProfile";
+import DashboardRedirect from "./DashboardRedirect";
 
 
 
@@ -38,7 +40,7 @@ export const router = createBrowserRouter([
         path: '/apartmentList',
         Component: ApartmentList
       }
-      
+
     ]
   },
   {
@@ -56,11 +58,15 @@ export const router = createBrowserRouter([
     ]
   },
   {
-    path: '//dashboard',
-    element: <PrivateRoute>
-      <DashboardLayout></DashboardLayout>
-    </PrivateRoute>,
+    path: '/dashboard',
+    element: (
+      <PrivateRoute>
+        <DashboardLayout />
+      </PrivateRoute>
+    ),
     children: [
+      { index: true, element: <DashboardRedirect /> },  
+
       // Shared
       { path: "my-profile", element: <Myprofile /> },
       { path: "announcements", element: <Announcements /> },
@@ -70,37 +76,19 @@ export const router = createBrowserRouter([
       { path: "payment-history", element: <PaymentHistory /> },
 
       // Admin only
-      { 
-        path: "manage-users", 
-        
-        element: <ManageUsers />
-       },
+      { path: "manage-users", element: <ManageUsers /> },
       { path: "post-announcement", element: <PostAnnouncement /> },
       { path: "manage-agreements", element: <ManageAgreements /> },
-      {
-        path: "admin-profile",
-        element: <AdminProfile />
-      },
-      {
-        path: "manage-members",
-        element: <ManageMembers />
-      },
-      {
-        path:"agreement-requests",
-        element:<AgreementRequests></AgreementRequests>
-      },
-      {
-        path:"manage-Coupons",
-        element:<ManageCoupons></ManageCoupons>
-      },
-      {
-        path:"payment-page",
-        element:<PaymentPage></PaymentPage>
-      }
-    ]
-  },
+      { path: "admin-profile", element: <AdminProfile /> },
+      { path: "manage-members", element: <ManageMembers /> },
+      { path: "agreement-requests", element: <AgreementRequests /> },
+      { path: "manage-Coupons", element: <ManageCoupons /> },
+      { path: "payment-page", element: <PaymentPage /> },
+      { path: "member-profile", element: <MemberProfile /> },
+    ],
+  }, 
   {
-    path:'forbidden',
-    Component:Forbidden
+    path: 'forbidden',
+    Component: Forbidden
   }
 ]);

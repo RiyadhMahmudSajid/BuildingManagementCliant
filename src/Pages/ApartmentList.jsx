@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import useAxiosSecure from '../Hooks/useAxiosSecure';
-import useAuth from '../Hooks/useAuth';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router';
+import useAxiosSecure from '../Hooks/useAxiosSecure';
+import useAuth from '../Hooks/useAuth';
 
 const ApartmentList = () => {
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
-  console.log(user)
+
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
   const [minRent, setMinRent] = useState('');
@@ -19,10 +19,15 @@ const ApartmentList = () => {
   const { data = {}, isLoading, refetch } = useQuery({
     queryKey: ['apartments', currentPage, minRent, maxRent],
     queryFn: async () => {
-      const min = parseInt(minRent) || 0;
-      const max = parseInt(maxRent) || 999999;
-      const res = await axiosSecure.get(`/apartments?page=${currentPage}&limit=${limit}&min=${min}&max=${max}`);
-      return res.data;
+      try {
+        const min = parseInt(minRent) || 0;
+        const max = parseInt(maxRent) || 999999;
+        const res = await axiosSecure.get(`/apartments?page=${currentPage}&limit=${limit}&min=${min}&max=${max}`);
+        return res.data;
+      } catch (error) {
+        console.error("Apartment fetch error:", error);
+        throw error;
+      }
     }
   });
 
@@ -48,8 +53,8 @@ const ApartmentList = () => {
       apartmentNo: apartment.apartmentNo,
       rent: apartment.rent,
       status: 'pending',
-      room:apartment.room,
-      role:'user',
+      room: apartment.room,
+      role: 'user',
       agreementRequestDate: new Date().toISOString()
     };
 

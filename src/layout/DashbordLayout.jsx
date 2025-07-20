@@ -7,7 +7,7 @@ import {
     FaUser, FaBullhorn, FaCreditCard, FaHistory, FaUsers, FaUserCog,
     FaRegNewspaper, FaHandshake, FaChartBar, FaUserShield, FaInbox, FaHome
 } from 'react-icons/fa';
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 
 const DashboardLayout = () => {
     const { role, roleLoading } = useUserRole();
@@ -35,10 +35,10 @@ const DashboardLayout = () => {
                 <label htmlFor="my-drawer-2" className="btn btn-primary drawer-button lg:hidden mb-6 bg-orange-500 hover:bg-orange-600 text-white border-none shadow-md">
                     <FaHome className="mr-2" /> Open Dashboard Menu
                 </label>
-                
+
                 {/* Render nested routes here with some padding and nice background */}
                 <div className="flex-grow w-full bg-white rounded-xl shadow-lg p-6 lg:p-8">
-                    <Outlet /> 
+                    <Outlet />
                 </div>
             </div>
 
@@ -47,11 +47,14 @@ const DashboardLayout = () => {
                 <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label>
                 <ul className="menu p-4 w-80 min-h-full bg-gray-800 text-gray-200 shadow-xl space-y-2 lg:space-y-3">
                     {/* Sidebar Header/Logo - Optional */}
-                    <li className="mb-6 flex items-center justify-center py-4 bg-gray-900 rounded-lg">
-                        <span className="text-2xl font-extrabold text-orange-500 tracking-wider">SKYLINE</span>
-                        <span className="text-2xl font-extrabold text-white">RESIDENCY</span>
-                    </li>
+                    <Link to="/">
 
+                        <li className="mb-6 flex items-center justify-center py-4 bg-gray-900 rounded-lg">
+                            <span className="text-2xl font-extrabold text-orange-500 tracking-wider">SKYLINE</span>
+                            <span className="text-2xl font-extrabold text-white">RESIDENCY</span>
+                        </li>
+
+                    </Link>
                     {/* User Dashboard Links */}
                     {role === 'user' && (
                         <>
@@ -72,7 +75,7 @@ const DashboardLayout = () => {
                     {role === 'member' && (
                         <>
                             <li>
-                                <NavLink to="/dashboard/my-profile" className={getNavLinkClass}>
+                                <NavLink to="/dashboard/member-profile" className={getNavLinkClass}>
                                     <FaUser className="text-lg text-white" /> My Profile
                                 </NavLink>
                             </li>

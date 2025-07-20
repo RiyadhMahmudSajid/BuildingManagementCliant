@@ -49,10 +49,10 @@ const PostAnnouncement = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-            <div className="max-w-xl w-full bg-white rounded-lg shadow-xl overflow-hidden animate-fade-in-up">
+        <div className="min-h-screen bg-orange-50 flex items-center justify-center p-4">
+            <div className="max-w-xl w-full bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-[1.01]">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white text-center">
+                <div className="bg-gradient-to-r from-orange-500 to-amber-600 p-6 text-white text-center">
                     <h2 className="text-3xl font-extrabold mb-2">Create New Announcement</h2>
                     <p className="text-lg opacity-90">Share important updates with your community.</p>
                 </div>
@@ -69,7 +69,7 @@ const PostAnnouncement = () => {
                             id="title"
                             {...register('title', { required: 'Title is required' })}
                             placeholder="e.g., Important Maintenance Notice"
-                            className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                            className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 transition duration-200"
                         />
                         {errors.title && (
                             <p className="text-red-600 text-sm mt-1">{errors.title.message}</p>
@@ -86,7 +86,7 @@ const PostAnnouncement = () => {
                             {...register('description', { required: 'Description is required' })}
                             rows="6"
                             placeholder="Provide a detailed description of your announcement here..."
-                            className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition duration-200 resize-y"
+                            className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 transition duration-200 resize-y"
                         ></textarea>
                         {errors.description && (
                             <p className="text-red-600 text-sm mt-1">{errors.description.message}</p>
@@ -96,7 +96,7 @@ const PostAnnouncement = () => {
                     {/* Submit Button */}
                     <button
                         type="submit"
-                        className="w-full bg-blue-600 text-white font-semibold py-3 rounded-md shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        className="w-full bg-orange-600 text-white font-semibold py-3 rounded-md shadow-lg hover:bg-orange-700 transition duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                     >
                         Post Announcement
                     </button>

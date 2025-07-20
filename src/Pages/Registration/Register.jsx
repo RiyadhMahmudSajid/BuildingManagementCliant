@@ -22,7 +22,7 @@ const Register = () => {
             // 2. Update user profile (display name, photo URL)
             const userProfile = {
                 displayName: data.name,
-                photoURL: data.photo || 'https://i.ibb.co/VtW2116/default-profile.png' // Use a default image if photo is not provided
+                photoURL: data.photo  // Use a default image if photo is not provided
             };
             await updateUserProfile(userProfile);
             console.log('User profile updated.');
@@ -32,7 +32,7 @@ const Register = () => {
                 name: data.name,
                 email: data.email,
                 photo: data.photo || 'https://i.ibb.co/VtW2116/default-profile.png', // Ensure photo is saved to DB
-                role: "member", // Default role for new registrations
+                role: "user", // Default role for new registrations
                 created_at: new Date().toISOString(),
                 last_login: new Date().toISOString() // Or set to null and update on first actual login
             };
@@ -49,7 +49,7 @@ const Register = () => {
                     },
                     buttonsStyling: false,
                 }).then(() => {
-                    navigate('/login'); // Redirect to login page after successful registration
+                    navigate('/'); // Redirect to login page after successful registration
                 });
             } else {
                 Swal.fire('Error', 'Failed to save user data to database.', 'error');
@@ -146,9 +146,9 @@ const Register = () => {
                                     message: 'Password must be at least 6 characters long'
                                 },
                                 pattern: {
-                                    value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/, // Added digit and special character requirement
+                                    value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{6,}$/, // Added digit and special character requirement
                                     message:
-                                        'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character (min 6 characters)',
+                                        'Password must include at least one uppercase letter, one lowercase letter, one number (min 6 characters)',
                                 },
                             })}
                             placeholder="••••••••"

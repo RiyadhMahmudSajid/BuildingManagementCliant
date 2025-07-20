@@ -1,20 +1,32 @@
 import axios from 'axios';
-import React from 'react';
+import { useEffect } from 'react';
 import useAuth from './useAuth';
 
-
 const axiosSecure = axios.create({
-    baseURL: `http://localhost:5000`
-})
+  baseURL: 'http://localhost:5000',
+});
+
 const useAxiosSecure = () => {
-    const { user } = useAuth();
-    axiosSecure.interceptors.request.use(config => {
-        config.headers.Authorization = `Bearer ${user.accessToken}`
+  const { user } = useAuth();
+
+  useEffect(() => {
+    const interceptor = axiosSecure.interceptors.request.use(
+      config => {
+        if (user && user.accessToken) {
+          config.headers.Authorization = `Bearer ${user.accessToken}`;
+        }
         return config;
-    }, error => {
-        return Promise.reject(error);
-    })
-    return axiosSecure
+      },
+      error => Promise.reject(error)
+    );
+
+    // Cleanup interceptor when component unmounts
+    return () => {
+      axiosSecure.interceptors.request.eject(interceptor);
+    };
+  }, [user]);
+
+  return axiosSecure;
 };
 
 export default useAxiosSecure;

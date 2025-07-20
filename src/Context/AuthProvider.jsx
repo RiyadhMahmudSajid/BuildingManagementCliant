@@ -27,10 +27,17 @@ const AuthProvider = ({ children }) => {
         setLoading(true)
         return signOut(auth)
     }
-    const updateUserProfile = profileInfo => {
-        return updateProfile(auth.currentUser, profileInfo)
-    }
+    const updateUserProfile = async (profileInfo) => { 
+        try {
+            await updateProfile(auth.currentUser, profileInfo); 
+            setUser({ ...auth.currentUser, ...profileInfo });
 
+            return Promise.resolve(); 
+        } catch (error) {
+            console.error("Error updating user profile:", error);
+            return Promise.reject(error); 
+        }
+    }
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, currentUser => {
             setUser(currentUser)
