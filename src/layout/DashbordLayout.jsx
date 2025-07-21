@@ -110,21 +110,13 @@ const DashboardLayout = () => {
                                     <FaUserCog className="text-lg text-white" /> Manage Members
                                 </NavLink>
                             </li>
-                            <li>
-                                <NavLink to="/dashboard/manage-users" className={getNavLinkClass}>
-                                    <FaUsers className="text-lg text-white" /> Manage Users
-                                </NavLink>
-                            </li>
+                          
                             <li>
                                 <NavLink to="/dashboard/post-announcement" className={getNavLinkClass}>
-                                    <FaRegNewspaper className="text-lg text-white" /> Post Announcement
+                                    <FaRegNewspaper className="text-lg text-white" /> Make Announcement
                                 </NavLink>
                             </li>
-                            <li>
-                                <NavLink to="/dashboard/manage-agreements" className={getNavLinkClass}>
-                                    <FaHandshake className="text-lg text-white" /> Manage Agreements
-                                </NavLink>
-                            </li>
+                           
                             <li>
                                 <NavLink to="/dashboard/agreement-requests" className={getNavLinkClass}> {/* Updated path */}
                                     <FaInbox className="text-lg text-white" /> Agreement Requests

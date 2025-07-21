@@ -72,17 +72,17 @@ const ApartmentList = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-6 min-h-screen">
       {/* Search */}
       <form onSubmit={handleSearch} className="mb-6 flex flex-col md:flex-row gap-4 items-center justify-center">
         <input type="number" placeholder="Min Rent" value={minRent} onChange={(e) => setMinRent(e.target.value)} className="input input-bordered w-40" />
         <input type="number" placeholder="Max Rent" value={maxRent} onChange={(e) => setMaxRent(e.target.value)} className="input input-bordered w-40" />
-        <button type="submit" className="btn btn-primary">Search</button>
+        <button type="submit" className="btn bg-orange-500 text-white">Search</button>
       </form>
 
       {/* Apartments */}
       {isLoading ? <p>Loading...</p> : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ">
           {apartments.map((apt, idx) => (
             <div key={idx} className="bg-white shadow-lg rounded-lg p-4">
               <img src={apt.image} alt={apt.apartmentNo} className="rounded-md h-48 w-full object-cover" />
